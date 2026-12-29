@@ -1,0 +1,20 @@
+{
+    "name": "development",
+    "image": "node:26",
+    "features": {
+        "ghcr.io/devcontainers-extra/features/opencode:1": {}
+    },
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "vue.volar",
+                "sst-dev.opencode"
+            ]
+        }
+    },
+    "mounts": [
+        "source=${localEnv:HOME}/.config/opencode,target=/root/.config/opencode,type=bind,consistency=cached",
+        "source=${localEnv:HOME}/.local/state/opencode,target=/root/.local/state/opencode,type=bind,consistency=cached",
+        "source=${localEnv:HOME}/.local/share/opencode,target=/root/.local/share/opencode,type=bind,consistency=cached"
+    ]
+}
